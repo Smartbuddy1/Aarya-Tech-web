@@ -41,8 +41,8 @@ function ContactPage({ onNavigateHome, onSubmit, mailStatus }) {
             <span className="eyebrow"><Mail size={15} /> Inquiry Form</span>
             <h2>Send your enquiry.</h2>
             <p>
-              Share your enquiry for Electronic ECO Toilet, Bio-Digester, Organic Waste
-              Composter, PET Bottle Shredder, Computer Kiosk,
+              Share your enquiry for Electronic ECO Toilet, Bio-Digester, Green Waste
+              Reprocessor, PET Bottle Shredder, Computer Kiosk,
               Vending Machines.
             </p>
 

@@ -232,15 +232,7 @@ const heroSlides = [
   {
     eyebrow: "Original Equipment Manufacturer",
     title: "Ideas engineered into reality.",
-    text: (
-      <>
-        Aarya Technologies manufactures special purpose machines<br />
-        for the hygiene sector, including public sanitation,<br />
-        waste treatment, recycling, kiosks, and hygiene-support systems.<br />
-        Built for public spaces and institutions,<br />
-        our solutions combine practical engineering with dependable daily performance.
-      </>
-    ),
+    text: "Aarya Technologies manufactures special purpose machines for the hygiene sector, including public sanitation, waste treatment, recycling, kiosks, and hygiene-support systems. Built for public spaces and institutions, our solutions combine practical engineering with dependable daily performance.",
     image: newImage("11-eco-toilet-ranchi-twin-1200x800.jpg"),
   },
   {
@@ -328,15 +320,15 @@ const products = [
     features: ["No sewerage network or STP", "Pathogen reduction above 99%", "No de-sludging or moving parts"],
   },
   {
-    title: "Organic Waste Composter",
-    short: "Composting machine that converts biodegradable waste into high quality organic compost within 24-36 hours.",
-    text: "Organic Waste Composter uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
+    title: "Green Waste Reprocessor",
+    short: "Waste reprocessing machine that converts biodegradable waste into high quality organic compost within 24-36 hours.",
+    text: "Green Waste Reprocessor uses geared motor mixing and churning plus high-speed crushing to break down biodegradable waste into compost in one compact machine.",
     icon: Leaf,
-    tag: "Composting",
+    tag: "Waste reprocessing",
     accent: "lime",
-    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
-    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
-    pageSlug: "organic-waste-composter",
+    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp?v=2"),
+    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp?v=2"),
+    pageSlug: "green-waste-reprocessor",
     features: ["25 to 2000 kg/day models", "No noise, no odor and no maintenance", "In-built temperature management"],
   },
   {
@@ -546,13 +538,13 @@ const solutionJourneys = [
     points: ["No STP dependency", "Low maintenance", "Zero-waste process"],
   },
   {
-    label: "Composting",
-    title: "Convert organic waste into compost",
+    label: "Waste reprocessing",
+    title: "Convert green waste into compost",
     text: "Compact machines for institutions and communities that want a cleaner biodegradable waste workflow.",
-    pageSlug: "organic-waste-composter",
+    pageSlug: "green-waste-reprocessor",
     icon: Wind,
-    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
-    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp"),
+    image: productImage("organic-waste-composter-new-thumb-product-1000x600.webp?v=2"),
+    thumb: productImage("organic-waste-composter-new-thumb-product-1000x600.webp?v=2"),
     points: ["24-36 hours", "Odour controlled", "Scalable capacity"],
   },
   {
@@ -1584,13 +1576,16 @@ function App() {
         ? Array.from(activeModal.querySelectorAll(focusableSelector)).filter((element) => element.offsetParent !== null)
         : [];
 
-    document.body.style.overflow = activeModal ? "hidden" : "";
-    document.body.style.touchAction = activeModal ? "none" : "";
+    const shouldLockScroll = Boolean(activeModal || menuOpen);
+    document.body.style.overflow = shouldLockScroll ? "hidden" : "";
+    document.body.style.touchAction = shouldLockScroll ? "none" : "";
 
     if (!activeModal) {
       return () => {
-        document.body.style.overflow = "";
-        document.body.style.touchAction = "";
+        if (!menuOpen) {
+          document.body.style.overflow = "";
+          document.body.style.touchAction = "";
+        }
       };
     }
 
@@ -1642,7 +1637,7 @@ function App() {
         previousActiveElement.focus({ preventScroll: true });
       }
     };
-  }, [selectedProduct, selectedMedia]);
+  }, [selectedProduct, selectedMedia, menuOpen]);
 
   useEffect(() => {
     if (!productMenuOpen) return undefined;
@@ -2342,7 +2337,7 @@ function App() {
                           </div>
                           <div>
                             <Star size={23} />
-                            <p><strong>Hygiene sector range</strong><span>E2T, BDT, composter, RVM and kiosks</span></p>
+                            <p><strong>Hygiene sector range</strong><span>E2T, BDT, reprocessor, RVM and kiosks</span></p>
                           </div>
                           <div>
                             <Factory size={23} />
@@ -2370,8 +2365,8 @@ function App() {
                               since 2010.
                             </p>
                             <p>
-                              The product range covers Electronic ECO Toilet, Bio-Digester, Organic Waste
-                              Composter, PET Bottle Shredder, Computer Kiosk, and Vending Machines.
+                              The product range covers Electronic ECO Toilet, Bio-Digester, Green Waste
+                              Reprocessor, PET Bottle Shredder, Computer Kiosk, and Vending Machines.
                             </p>
                             <div className="about-points">
                               <div><BadgeCheck size={21} /><span><strong>Public-use systems</strong>Designed for highways, malls, airports, railway stations, tourist places, and Smart City locations</span></div>

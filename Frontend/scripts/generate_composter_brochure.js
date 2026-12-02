@@ -33,14 +33,14 @@ const COLORS = {
 
 // Company Info
 const COMPANY = {
-  name: 'AARYA INNOVTECH PVT. LTD.',
+  name: 'AARYA TECHNOLOGIES PVT. LTD.',
   brand: 'SMART BUDDY',
   division: 'Solid Waste Management & Eco-Automation OEM',
   certifications: 'ISO 9001:2015 | ISO 14001:2015 | ISO 45001:2018 | CE Certified',
   phone: '+91 88067 96868 / +91 99238 10197',
-  email: 'sales@aaryainnovtech.com',
-  website: 'www.aaryainnovtech.com',
-  regdOffice: '4A, Sayali Darshan A, Radha Nagar, Makhamalabad Rd, Panchavati, Nashik - 422003',
+  email: 'aryaprotech@gmail.com',
+  website: 'OEM Manufacturer - Nashik, MH',
+  regdOffice: 'Flat No.4, Sayali Darshan -A-Wing, Panchavati, Nashik - 422003',
   factory: 'S-27, Near Emerson, Ambad MIDC, Nashik, Maharashtra - 422010',
 };
 
@@ -102,11 +102,11 @@ function drawPageFooter(doc, pageNum, totalPages) {
   doc.fillColor(COLORS.textMuted)
      .font('Helvetica-Bold')
      .fontSize(6.8)
-     .text(`AARYA INNOVTECH PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
+     .text(`AARYA TECHNOLOGIES PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
 
   doc.font('Helvetica')
      .fontSize(6.2)
-     .text(`Factory: ${COMPANY.factory} | Contact: ${COMPANY.phone} | ${COMPANY.email} | ${COMPANY.website}`, margin, footerY + 16, { width: contentWidth - 60 });
+     .text(`Factory: ${COMPANY.factory} | Contact: ${COMPANY.phone} | Email: ${COMPANY.email}`, margin, footerY + 16, { width: contentWidth - 60 });
 
   // Page numbering pill
   doc.font('Helvetica-Bold')
@@ -151,13 +151,13 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(13.5)
      .fillColor(COLORS.primary)
-     .text('SMART BUDDY ORGANIC WASTE COMPOSTER (OWC)', margin + 12, titleBoxY + 18);
+     .text('GREEN WASTE REPROCESSOR', margin + 12, titleBoxY + 18);
 
   // Subtitle
   doc.font('Helvetica-Oblique')
      .fontSize(7.5)
      .fillColor(COLORS.textMuted)
-     .text('Fully Automated In-Vessel Rapid Aerobic Composting Machine (Converts Waste in 24 Hours)', margin + 12, titleBoxY + 32);
+     .text('Fully Automated In-Vessel Rapid Aerobic Composting Machine (Converts Waste in 24-36 Hours)', margin + 12, titleBoxY + 32);
 
   // Model badge
   doc.rect(margin + contentWidth - 145, titleBoxY + 14, 135, 16).fill('#ecfdf5');
@@ -165,7 +165,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(7.5)
      .fillColor('#065f46')
-     .text('SB-OWC Series (25 - 2000 kg/day)', margin + contentWidth - 140, titleBoxY + 18, { width: 125, align: 'center' });
+     .text('AT-AOWC Series (25 - 2000 kg/day)', margin + contentWidth - 140, titleBoxY + 18, { width: 125, align: 'center' });
 
   // 2-Column Hero Area (Image Left, Overview Right)
   const heroY = 148;
@@ -193,7 +193,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(7)
      .fillColor(COLORS.textLight)
-     .text('Smart Buddy SB-OWC-300 Heavy Duty SS 304 Composting Machine', margin + 4, heroY + imgBoxHeight - 13, { width: imgBoxWidth - 8, align: 'center' });
+     .text('Green Waste Reprocessor Heavy Duty SS 304 Machine', margin + 4, heroY + imgBoxHeight - 13, { width: imgBoxWidth - 8, align: 'center' });
 
   // Right Column: Overview & Highlights
   const rightColX = margin + colWidth + 14;
@@ -208,17 +208,17 @@ async function generateComposterBrochure() {
      .fontSize(7.3)
      .fillColor(COLORS.textDark)
      .text(
-       'The Smart Buddy Organic Waste Composter (OWC) is an advanced, fully automatic in-vessel aerobic composting system designed to treat biodegradable food and municipal waste on-site. Using special thermophilic microbial culture, precision heating, and continuous mechanical churning, it breaks down organic matter and yields rich, dry compost in just 18 to 24 hours with an 85-90% volume reduction.',
+       'Green Waste Reprocessor operates with a simple mechanism that breaks down complex biodegradable waste into simpler forms and converts it into compost. The machine is empowered by a geared motor for mixing & churning purpose and high speed motor to crush the waste material, producing nutrient-rich compost within 24-36 hours.',
        rightColX, heroY + 18, { width: colWidth, align: 'justify', lineGap: 1.5 }
      );
 
   const compHighlights = [
-    'Converts biodegradable organic waste into compost in 18-24 hours.',
-    'Heavy-duty Stainless Steel 304 (SS 304) internal chamber and exterior.',
-    'Reduces waste volume by 85% - 90%, minimizing landfill disposal costs.',
-    'Built-in heating management (50-65°C) destroying pathogens and weed seeds.',
-    '100% Odorless operation with integrated bio-filter and air circulation.',
-    'PLC / Touchscreen based fully automatic cycle with safety interlocks.'
+    'Entire composting process in one machine (fully automatic yet compact).',
+    'High quality organic compost ready to use within 24-36 hours.',
+    'Stainless Steel / Mild Steel with epoxy coating fabrication for durability.',
+    'No noise, no odor and no maintenance required.',
+    'In-built temperature management; compact, safe and easy to operate.',
+    'Capacity range from 25 kg/day up to 2000 kg/day (AT-AOWC series).'
   ];
 
   let currHighY = heroY + 88;
@@ -352,7 +352,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(10)
      .fillColor(COLORS.textLight)
-     .text('DETAILED TECHNICAL SPECIFICATIONS: SMART BUDDY SB-OWC SERIES', margin + 10, p2TitleY + 7);
+     .text('DETAILED TECHNICAL SPECIFICATIONS: GREEN WASTE REPROCESSOR SERIES', margin + 10, p2TitleY + 7);
 
   // Specs Table
   const tableTopY = 130;
@@ -411,17 +411,21 @@ async function generateComposterBrochure() {
 
   const sizeTableTopY = sizingY + 17;
   const sizeColW = contentWidth / 5;
-  const sizeRowH = 14;
+  const sizeRowH = 12;
 
-  const sizeHeaders = ['Model Code', 'Capacity (kg/Day)', 'Power Rating', 'Dimensions (LxWxH)', 'Ideal Application'];
+  const sizeHeaders = ['Model No.', 'Capacity (KG/Day)', 'Power Rating', 'Dimensions (LxWxH)', 'Ideal Application'];
   const sizeRows = [
-    ['SB-OWC-25', '25 kg/day', '1.5 kW / 230V', '900 x 600 x 850 mm', 'Small Cafes, Clinics, Villas'],
-    ['SB-OWC-50', '50 kg/day', '2.2 kW / 230V', '1200 x 750 x 950 mm', 'Restaurants, Small Hostels'],
-    ['SB-OWC-100', '100 kg/day', '3.0 kW / 415V', '1500 x 850 x 1100 mm', 'Societies (50-100 flats), Hotels'],
-    ['SB-OWC-300', '300 kg/day', '5.5 kW / 415V', '1950 x 950 x 1250 mm', 'Large Societies, Tech Parks'],
-    ['SB-OWC-500', '500 kg/day', '7.5 kW / 415V', '2300 x 1100 x 1400 mm', 'Colleges, Marriage Halls, Malls'],
-    ['SB-OWC-1000', '1000 kg/day', '12.0 kW / 415V', '3000 x 1400 x 1650 mm', 'Townships, Vegetable Markets'],
-    ['SB-OWC-2000', '2000 kg/day', '18.5 kW / 415V', 'Custom Modular Plant', 'Municipal SWM Processing Plants']
+    ['AT-AOWC-25', '25', '1.5 kW / 230V', '900 x 600 x 850 mm', 'Buildings, Villas, Small Cafes'],
+    ['AT-AOWC-50', '50', '2.2 kW / 230V', '1200 x 750 x 950 mm', 'Restaurants, Hostels & Societies'],
+    ['AT-AOWC-100', '100', '3.0 kW / 415V', '1500 x 850 x 1100 mm', 'Buildings, Educational Institutes'],
+    ['AT-AOWC-150', '150', '3.5 kW / 415V', '1650 x 900 x 1150 mm', 'Hotels, Hostels & Campuses'],
+    ['AT-AOWC-250', '250', '4.5 kW / 415V', '1800 x 920 x 1200 mm', 'Small Townships & Marriage Halls'],
+    ['AT-AOWC-350', '350', '5.5 kW / 415V', '1950 x 950 x 1250 mm', 'Malls, Marriage Halls & Hotels'],
+    ['AT-AOWC-500', '500', '7.5 kW / 415V', '2300 x 1100 x 1400 mm', 'Educational Institutes & Malls'],
+    ['AT-AOWC-750', '750', '9.5 kW / 415V', '2650 x 1250 x 1500 mm', 'Industries & Vegetable Markets'],
+    ['AT-AOWC-1000', '1000', '12.0 kW / 415V', '3000 x 1400 x 1650 mm', 'Vegetable Markets & Townships'],
+    ['AT-AOWC-1500', '1500', '15.5 kW / 415V', 'Custom Modular Unit', 'Large Industries & Civic Hubs'],
+    ['AT-AOWC-2000', '2000', '18.5 kW / 415V', 'Custom Modular Plant', 'Municipal & Industrial SWM Plants']
   ];
 
   doc.rect(margin, sizeTableTopY, contentWidth, sizeRowH).fill(COLORS.primary);
@@ -460,14 +464,14 @@ async function generateComposterBrochure() {
   doc.rect(margin, appGridY, contentWidth, 48).lineWidth(0.8).stroke(COLORS.border);
 
   const compApps = [
-    'Residential Societies & Townships',
-    'Hotels, Resorts & Restaurants',
-    'IT Parks & Corporate Cafeterias',
-    'Vegetable & Fruit Mandis',
-    'Universities, Colleges & Schools',
-    'Marriage Halls & Banquet Venues',
-    'Hospitals & Medical Campuses',
-    'Municipal Decentralized Plants'
+    'Buildings',
+    'Educational Institutes',
+    'Vegetable market',
+    'Small township',
+    'Marriage Halls',
+    'Malls',
+    'Industries',
+    'Hotels'
   ];
 
   const appCellW = (contentWidth - 16) / 4;
@@ -495,7 +499,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica-Bold')
      .fontSize(8)
      .fillColor(COLORS.textLight)
-     .text('HOW TO ENQUIRE & ORDER SMART BUDDY COMPOSTING MACHINES', margin + 10, inqY + 4);
+     .text('HOW TO ENQUIRE & ORDER GREEN WASTE REPROCESSOR MACHINES', margin + 10, inqY + 4);
 
   const inqColW = (contentWidth - 20) / 2;
   doc.font('Helvetica')
@@ -512,7 +516,7 @@ async function generateComposterBrochure() {
   doc.font('Helvetica')
      .fontSize(7)
      .fillColor(COLORS.textDark)
-     .text(`• Direct Hotline: ${COMPANY.phone}\n• Email: ${COMPANY.email}\n• Web: ${COMPANY.website}\n• Plant: S-27, Ambad MIDC, Nashik, MH - 422010`, inqRX, inqY + 32, { lineGap: 2 });
+     .text(`• Direct Hotline: ${COMPANY.phone}\n• Email: ${COMPANY.email}\n• Regd. Office: ${COMPANY.regdOffice}\n• Plant: S-27, Ambad MIDC, Nashik, MH - 422010`, inqRX, inqY + 32, { lineGap: 2 });
 
   drawPageFooter(doc, 2, 2);
 

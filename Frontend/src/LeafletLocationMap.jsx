@@ -51,7 +51,7 @@ function LeafletLocationMap({ locations }) {
       boxZoom: false,
       doubleClickZoom: true,
       keyboard: true,
-      scrollWheelZoom: true,
+      scrollWheelZoom: false,
       touchZoom: true,
       wheelPxPerZoomLevel: 80,
     });

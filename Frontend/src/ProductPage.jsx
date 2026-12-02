@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   Users,
   Wrench,
+  X,
 } from "lucide-react";
 import { productPages, productPageList } from "./productPages.js";
 import { deduplicateImages } from "./utils/galleryUtils.js";
@@ -39,7 +40,7 @@ const concreteVending = [
 const concreteSanitation = [
   "electronic-eco-toilet",
   "bio-digester",
-  "organic-waste-composter",
+  "green-waste-reprocessor",
   "pet-bottle-shredder",
 ];
 
@@ -69,6 +70,7 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
     [product]
   );
   const [activeImage, setActiveImage] = useState(galleryImages[0]);
+  const [modelsModalOpen, setModelsModalOpen] = useState(false);
 
   const isKiosk = kioskSlugs.includes(product.slug);
   const isVending = vendingSlugs.includes(product.slug);
@@ -116,7 +118,32 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
 
   useEffect(() => {
     setActiveImage(galleryImages[0]);
+    setModelsModalOpen(false);
   }, [galleryImages, product.slug]);
+
+  useEffect(() => {
+    if (!modelsModalOpen) return undefined;
+
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setModelsModalOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.body.style.touchAction = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modelsModalOpen]);
+
+  const hasSpecs = Boolean(product.specifications?.length);
+  const hasModelsButton = product.slug === "green-waste-reprocessor" && hasSpecs;
+  const showBrochureButton = product.slug === "electronic-eco-toilet";
 
 
 
@@ -166,17 +193,26 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
               ))}
             </ul>
             <div className="product-category-actions">
-              {product.slug === "electronic-eco-toilet" && (
+              {hasModelsButton && (
+                <button
+                  className="button primary"
+                  type="button"
+                  onClick={() => setModelsModalOpen(true)}
+                >
+                  <SlidersHorizontal size={17} /> Model
+                </button>
+              )}
+              {showBrochureButton && (
                 <a
                   className="button primary"
-                  href={product.brochureUrl || "/brochures/Smart_Buddy_Electronic_ECO_Toilet.pdf"}
-                  download={product.brochureFilename || "Smart_Buddy_Electronic_ECO_Toilet.pdf"}
+                  href={product.brochureUrl || "/brochures/smart-buddy-electronic-eco-toilet.pdf"}
+                  download={product.brochureFilename || `${product.slug || "brochure"}.pdf`}
                 >
                   <Download size={17} /> Download Brochure
                 </a>
               )}
               <button
-                className={`button ${product.slug === "electronic-eco-toilet" ? "outline-dark" : "primary"}`}
+                className={`button ${(hasModelsButton || showBrochureButton) ? "outline-dark" : "primary"}`}
                 type="button"
                 onClick={() => onNavigateHome("contact")}
               >
@@ -225,6 +261,62 @@ function ProductPage({ product, onNavigateHome, onNavigateProduct }) {
           </div>
         </div>
       </section>
+
+      {modelsModalOpen && hasModelsButton && (
+        <div className="modal-backdrop" onMouseDown={() => setModelsModalOpen(false)}>
+          <article
+            className="product-modal product-models-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-models-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              type="button"
+              onClick={() => setModelsModalOpen(false)}
+              aria-label="Close model list"
+            >
+              <X />
+            </button>
+            <span className="solution-tag">Available Models</span>
+            <h2 id="product-models-modal-title">{product.title}</h2>
+            <p className="product-models-modal-sub">
+              Select from standard capacities ranging from 25 kg/day to 2000 kg/day.
+            </p>
+            <div className="product-category-table-wrap product-models-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{product.specificationColumns?.[0] || "Model No."}</th>
+                    <th>{product.specificationColumns?.[1] || "Capacity (KG/Day)"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.specifications.map((spec, index) => (
+                    <tr key={`modal-${spec.label}-${index}`}>
+                      <th>{spec.label}</th>
+                      <td>{spec.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="product-models-modal-actions">
+              <button
+                className="button primary"
+                type="button"
+                onClick={() => {
+                  setModelsModalOpen(false);
+                  onNavigateHome("contact");
+                }}
+              >
+                Enquire Now <ArrowRight size={17} />
+              </button>
+            </div>
+          </article>
+        </div>
+      )}
     </div>
   );
 }

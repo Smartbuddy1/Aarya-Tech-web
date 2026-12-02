@@ -1,9 +1,9 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-const SEO = ({ title, description, canonical, type = 'website', image = 'https://theaaryatechnologies.com/images/aarya-technologies-logo-640.png' }) => {
+const SEO = ({ title, description, canonical, type = 'website', image = '/images/aarya-technologies-logo-640.png' }) => {
   const fullTitle = `${title} | Aarya Technologies`;
-  const url = canonical || 'https://theaaryatechnologies.com';
+  const url = canonical || (typeof window !== 'undefined' ? window.location.href : 'https://theaaryatechnologies.com');
 
   return (
     <Helmet>
