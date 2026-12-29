@@ -193,6 +193,7 @@ export function ZoomablePhoto({ src, alt, loading = "lazy", viewer = false }) {
     }
   };
 
+  const isTransformed = transform.scale !== 1 || transform.x !== 0 || transform.y !== 0;
   const SurfaceTag = viewer ? "button" : "span";
   const surfaceProps = viewer
     ? { type: "button", "aria-label": transform.scale > 1 ? "Fit photo" : "Enlarge photo" }
@@ -216,9 +217,9 @@ export function ZoomablePhoto({ src, alt, loading = "lazy", viewer = false }) {
           src={src}
           alt={alt}
           loading={loading}
-          decoding="async"
+          decoding={viewer ? "sync" : "async"}
           draggable={false}
-          style={{ transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.scale})` }}
+          style={isTransformed ? { transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.scale})` } : undefined}
         />
       </SurfaceTag>
 

@@ -6037,7 +6037,7 @@ textarea:focus-visible {
 .product-page-hero-image img,
 .product-more-grid img,
 .modal-product-image,
-.media-modal img {
+.media-modal > img {
   transition:
     filter 720ms var(--ease-smooth),
     transform 900ms var(--ease-smooth);
