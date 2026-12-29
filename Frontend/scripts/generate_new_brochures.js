@@ -32,14 +32,14 @@ const COLORS = {
 
 // Company Info
 const COMPANY = {
-  name: 'AARYA INNOVTECH PVT. LTD.',
+  name: 'AARYA TECHNOLOGIES PVT. LTD.',
   brand: 'SMART BUDDY',
   division: 'Eco-Hygiene, Public Utilities & Civic Automation OEM',
   certifications: 'ISO 9001:2015 | ISO 14001:2015 | ISO 45001:2018 | CE Certified',
   phone: '+91 88067 96868 / +91 99238 10197',
-  email: 'sales@aaryainnovtech.com',
-  website: 'www.aaryainnovtech.com',
-  regdOffice: '4A, Sayali Darshan A, Radha Nagar, Makhamalabad Rd, Panchavati, Nashik - 422003',
+  email: 'aryaprotech@gmail.com',
+  website: 'www.theaaryatechnologies.com',
+  regdOffice: 'Flat No.4, Sayali Darshan -A-Wing, Panchavati, Nashik - 422003',
   factory: 'S-27, Near Emerson, Ambad MIDC, Nashik, Maharashtra - 422010',
   tagline: 'Engineering Sustainable, Smart & Clean Public Utilities'
 };
@@ -52,7 +52,7 @@ const newBrochureData = [
     category: 'MATERIAL HANDLING & INDUSTRIAL UTILITIES',
     subtitle: 'Heavy-Duty Material Handling Industrial Platform Trolleys for Warehouses & Workshops',
     summary:
-      'The Smart Buddy Platform Trolley by Aarya Innovtech is an industrial-grade material handling trolley engineered for high load-bearing strength, smooth maneuverability, and worker ergonomics. Built with reinforced steel decks and heavy-duty 360-degree ball bearing casters, it transports heavy cargo, machinery parts, cartons, and tools safely across demanding warehouse and factory floors.',
+      'The Smart Buddy Platform Trolley by Aarya Technologies is an industrial-grade material handling trolley engineered for high load-bearing strength, smooth maneuverability, and worker ergonomics. Built with reinforced steel decks and heavy-duty 360-degree ball bearing casters, it transports heavy cargo, machinery parts, cartons, and tools safely across demanding warehouse and factory floors.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/platform-trolley.png'),
     highlights: [
       'High load-bearing capacity ranging from 250 kg up to 1,500 kg industrial loads.',
@@ -103,7 +103,7 @@ const newBrochureData = [
     category: 'PREFABRICATED MODULAR STRUCTURES',
     subtitle: 'Heavy-Duty Prefabricated Portable Cabins for Site Offices, Security & Commercial Shelters',
     summary:
-      'Aarya Innovtech Steel Porta Cabins are thermally insulated, weather-proof, and rugged prefabricated structures designed for instant deployment. Engineered with high-strength structural steel frames and insulated PUF/Rockwool panels, they provide comfortable, air-conditioned workspaces and shelters across construction sites, security checkpoints, and remote industrial hubs.',
+      'Aarya Technologies Steel Porta Cabins are thermally insulated, weather-proof, and rugged prefabricated structures designed for instant deployment. Engineered with high-strength structural steel frames and insulated PUF/Rockwool panels, they provide comfortable, air-conditioned workspaces and shelters across construction sites, security checkpoints, and remote industrial hubs.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/steel-porta-cabin.jpeg'),
     highlights: [
       'High-grade structural steel framework with anti-corrosive primer and polyurethane enamel finish.',
@@ -153,7 +153,7 @@ const newBrochureData = [
     category: 'CIVIC SURVEILLANCE & TRAFFIC SAFETY',
     subtitle: 'Ergonomic, High-Visibility All-Weather Traffic Control & Surveillance Kiosks',
     summary:
-      'The Smart Buddy Traffic Police Booth by Aarya Innovtech is engineered to provide high visibility, weather protection, and ergonomic comfort for on-duty traffic personnel. Featuring 360-degree tinted panoramic windows, solar-ready power options, and heavy-duty steel construction, it empowers officers to manage traffic efficiently during extreme heat, heavy downpours, and night duties.',
+      'The Smart Buddy Traffic Police Booth by Aarya Technologies is engineered to provide high visibility, weather protection, and ergonomic comfort for on-duty traffic personnel. Featuring 360-degree tinted panoramic windows, solar-ready power options, and heavy-duty steel construction, it empowers officers to manage traffic efficiently during extreme heat, heavy downpours, and night duties.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/traffic-police-booths.png'),
     highlights: [
       '360-degree all-round panoramic viewing windows for unobstructed traffic monitoring and surveillance.',
@@ -200,7 +200,7 @@ const newBrochureData = [
     category: 'MUNICIPAL SANITATION & COMMUNITY INFRASTRUCTURE',
     subtitle: 'Pre-Engineered Modular Toilet Blocks with Scalable Cubicles & Modern Sanitation Fittings',
     summary:
-      'The Smart Buddy Modular Toilet by Aarya Innovtech is a pre-engineered community sanitation block designed for municipal corporations, smart cities, schools, and tourist spots. Featuring modular expandable cubicles, water-saving fixtures, and durable stainless steel sanitary wares, it offers rapid on-site assembly and low maintenance.',
+      'The Smart Buddy Modular Toilet by Aarya Technologies is a pre-engineered community sanitation block designed for municipal corporations, smart cities, schools, and tourist spots. Featuring modular expandable cubicles, water-saving fixtures, and durable stainless steel sanitary wares, it offers rapid on-site assembly and low maintenance.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/modular-toilet.jpeg'),
     highlights: [
       'Pre-engineered modular blocks: 2, 4, 6, 8, or 10 cubicle community configurations.',
@@ -246,7 +246,7 @@ const newBrochureData = [
     category: 'SOLID WASTE RECYCLING & ORGANIC RECOVERY',
     subtitle: 'Decentralized Commercial Composting Machine for Organic & Wet Solid Waste Conversion',
     summary:
-      'The Smart Buddy Solid Waste Composter by Aarya Innovtech is an advanced decentralized aerobic composting machine. It breaks down food leftovers, kitchen waste, vegetable market refuse, and garden scraps into rich, pathogen-free organic compost within 24 to 36 hours with automated temperature, churning, and odor control.',
+      'The Smart Buddy Solid Waste Composter by Aarya Technologies is an advanced decentralized aerobic composting machine. It breaks down food leftovers, kitchen waste, vegetable market refuse, and garden scraps into rich, pathogen-free organic compost within 24 to 36 hours with automated temperature, churning, and odor control.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/composter-solid-waste.jpeg'),
     highlights: [
       'Rapid 24 to 36 hour organic decomposition cycle via thermophilic aerobic digestion.',
@@ -291,7 +291,7 @@ const newBrochureData = [
     category: 'COMMERCIAL HYGIENE & STORAGE SYSTEMS',
     subtitle: 'Rust-Proof Commercial Grade SS 304 Tiered Storage Shelving Systems',
     summary:
-      'The Smart Buddy Stainless Steel Shelf Rack by Aarya Innovtech is a precision-engineered commercial storage shelving solution. Manufactured from certified food-grade Stainless Steel (SS 304), it provides complete rust resistance, chemical durability, and high weight stability across pharmaceutical facilities, cleanrooms, and food prep areas.',
+      'The Smart Buddy Stainless Steel Shelf Rack by Aarya Technologies is a precision-engineered commercial storage shelving solution. Manufactured from certified food-grade Stainless Steel (SS 304), it provides complete rust resistance, chemical durability, and high weight stability across pharmaceutical facilities, cleanrooms, and food prep areas.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/ss-shelf-rack.jpeg'),
     highlights: [
       '100% Food-Grade Stainless Steel 304 construction for zero rust and chemical resistance.',
@@ -380,7 +380,7 @@ const newBrochureData = [
     category: 'INDUSTRIAL WAREHOUSING & LOGISTICS RACKING',
     subtitle: 'High-Capacity Warehouse Industrial Pallet & Cargo Racking Systems',
     summary:
-      'Smart Buddy Heavy Duty Storage Racks by Aarya Innovtech are high-tonnage industrial pallet and cargo racking systems. Engineered with cold-rolled structural steel columns and heavy double-C box beams, they maximize warehouse vertical cube space while ensuring absolute safety for forklift operations.',
+      'Smart Buddy Heavy Duty Storage Racks by Aarya Technologies are high-tonnage industrial pallet and cargo racking systems. Engineered with cold-rolled structural steel columns and heavy double-C box beams, they maximize warehouse vertical cube space while ensuring absolute safety for forklift operations.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/heavy-duty-storage-racks.png'),
     highlights: [
       'High-tonnage load capacity from 500 kg up to 3,000 kg per beam storage level.',
@@ -425,7 +425,7 @@ const newBrochureData = [
     category: 'COMMERCIAL FOOD PROCESSING & KITCHEN AUTOMATION',
     subtitle: 'Commercial High-Torque Flour Dough Kneading Machines for Bakeries, Mess & Food Units',
     summary:
-      'The Smart Buddy Commercial Dough Kneader by Aarya Innovtech is an automated high-torque kneading machine designed for bulk kitchens, bakeries, hostels, and canteens. It kneads smooth, uniform, and aerated dough for rotis, chapatis, bread, and pizzas in 5 to 8 minutes, eliminating hours of strenuous physical labor.',
+      'The Smart Buddy Commercial Dough Kneader by Aarya Technologies is an automated high-torque kneading machine designed for bulk kitchens, bakeries, hostels, and canteens. It kneads smooth, uniform, and aerated dough for rotis, chapatis, bread, and pizzas in 5 to 8 minutes, eliminating hours of strenuous physical labor.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/dough-kneader.png'),
     highlights: [
       'Rapid, uniform dough kneading in under 5 to 8 minutes per batch.',
@@ -470,7 +470,7 @@ const newBrochureData = [
     category: 'GRAIN PROCESSING & MILLING MACHINERY',
     subtitle: 'Commercial & Industrial Grain Pulverizing Flour Mill Machines',
     summary:
-      'The Smart Buddy Commercial Atta Chakki / Flour Mill by Aarya Innovtech is an energy-efficient grain pulverizer engineered for continuous, cool-grinding of wheat, gram (besan), maize, rice, and spices. Controlled milling temperatures protect vital grain nutrients, natural aroma, and dietary fiber.',
+      'The Smart Buddy Commercial Atta Chakki / Flour Mill by Aarya Technologies is an energy-efficient grain pulverizer engineered for continuous, cool-grinding of wheat, gram (besan), maize, rice, and spices. Controlled milling temperatures protect vital grain nutrients, natural aroma, and dietary fiber.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/atta-chakki.png'),
     highlights: [
       'Cool-grinding technology retains dietary fiber, proteins, and natural aroma without scorching flour.',
@@ -513,7 +513,7 @@ const newBrochureData = [
     category: 'KITCHEN AUTOMATION & PRODUCE PREP',
     subtitle: 'High-Speed Multi-Function Commercial Vegetable Cutting & Slicing Machines',
     summary:
-      'The Smart Buddy Commercial Vegetable Cutter by Aarya Innovtech is a multi-function food prep machine engineered for hotels, restaurants, and catering operations. Equipped with quick-change stainless steel blade discs, it slices, dices, shreds, and juliennes 100 kg to 500 kg of vegetables per hour, cutting kitchen prep time by 80%.',
+      'The Smart Buddy Commercial Vegetable Cutter by Aarya Technologies is a multi-function food prep machine engineered for hotels, restaurants, and catering operations. Equipped with quick-change stainless steel blade discs, it slices, dices, shreds, and juliennes 100 kg to 500 kg of vegetables per hour, cutting kitchen prep time by 80%.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/vegetable-cutter.png'),
     highlights: [
       'Processes 100 kg to 500 kg of fresh vegetables per hour with consistent precision.',
@@ -557,7 +557,7 @@ const newBrochureData = [
     category: 'IMPACT GRINDING & PULVERIZING MACHINERY',
     subtitle: 'Heavy-Duty Commercial & Industrial Impact Grinding Pulverizer Machines',
     summary:
-      'The Smart Buddy Commercial Pulverizer by Aarya Innovtech is an industrial-grade impact grinding mill engineered for high-throughput, ultra-fine powdering of spices, grains, herbs, and food ingredients. Equipped with hardened steel beaters, interchangeable grading screens, and cyclone dust collection, it delivers cool, uniform micro-grinding with maximum production efficiency.',
+      'The Smart Buddy Commercial Pulverizer by Aarya Technologies is an industrial-grade impact grinding mill engineered for high-throughput, ultra-fine powdering of spices, grains, herbs, and food ingredients. Equipped with hardened steel beaters, interchangeable grading screens, and cyclone dust collection, it delivers cool, uniform micro-grinding with maximum production efficiency.',
     imagePath: path.resolve(publicDir, 'images/product-catalog/pulverizer.png'),
     highlights: [
       'High-speed impact grinding suitable for wheat, spices, chilli, turmeric, pulses, and herbs.',
@@ -808,7 +808,7 @@ function generateBrochure(product) {
     doc.font('Helvetica')
        .fontSize(6.8)
        .fillColor(COLORS.textDark)
-       .text('Aarya Innovtech is a certified Original Equipment Manufacturer delivering turnkey civic automation, waste recycling systems, smart sanitations & industrial utilities across India.', margin + 16, trustY + 20, { width: contentWidth - 32, align: 'center' });
+       .text('Aarya Technologies is a certified Original Equipment Manufacturer delivering turnkey civic automation, waste recycling systems, smart sanitations & industrial utilities across India.', margin + 16, trustY + 20, { width: contentWidth - 32, align: 'center' });
 
     drawPageFooter(doc, product, 1, 2);
 

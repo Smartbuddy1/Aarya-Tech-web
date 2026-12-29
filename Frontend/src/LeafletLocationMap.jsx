@@ -96,7 +96,7 @@ function LeafletLocationMap({ locations }) {
     };
   }, [locations]);
 
-  return <div className="leaflet-location-map" ref={mapElementRef} aria-label="Aarya Innovtech marked location map" />;
+  return <div className="leaflet-location-map" ref={mapElementRef} aria-label="Aarya Technologies marked location map" />;
 }
 
 export default LeafletLocationMap;

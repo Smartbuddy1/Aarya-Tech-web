@@ -33,14 +33,14 @@ const COLORS = {
 
 // Company Info
 const COMPANY = {
-  name: 'AARYA INNOVTECH PVT. LTD.',
+  name: 'AARYA TECHNOLOGIES PVT. LTD.',
   brand: 'SMART BUDDY',
   division: 'Eco-Hygiene, Public Utilities & Bio-Sanitation OEM',
   certifications: 'ISO 9001:2015 | ISO 14001:2015 | ISO 45001:2018 | CE Certified',
   phone: '+91 88067 96868 / +91 99238 10197',
-  email: 'sales@aaryainnovtech.com',
-  website: 'www.aaryainnovtech.com',
-  regdOffice: '4A, Sayali Darshan A, Radha Nagar, Makhamalabad Rd, Panchavati, Nashik - 422003',
+  email: 'aryaprotech@gmail.com',
+  website: 'www.theaaryatechnologies.com',
+  regdOffice: 'Flat No.4, Sayali Darshan -A-Wing, Panchavati, Nashik - 422003',
   factory: 'S-27, Near Emerson, Ambad MIDC, Nashik, Maharashtra - 422010',
 };
 
@@ -102,7 +102,7 @@ function drawPageFooter(doc, pageNum, totalPages) {
   doc.fillColor(COLORS.textMuted)
      .font('Helvetica-Bold')
      .fontSize(6.8)
-     .text(`AARYA INNOVTECH PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
+     .text(`AARYA TECHNOLOGIES PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
 
   doc.font('Helvetica')
      .fontSize(6.2)

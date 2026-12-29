@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import SEO from "./components/SEO.jsx";
+import { ZoomablePhoto } from "./components/ZoomablePhoto.jsx";
 import {
   ArrowRight,
   ArrowUp,
@@ -34,7 +35,13 @@ import {
   X,
 } from "lucide-react";
 import { clientRecords } from "./clientRecords.js";
-import { productPages, productPageList } from "./productPages.js";
+import {
+  productPages,
+  productPageList,
+  getProductPath,
+  productByPath,
+  productCanonicalPath,
+} from "./productPages.js";
 import {
   carouselItemVariants,
   footerRevealVariants,
@@ -51,8 +58,8 @@ import {
   viewportOnce,
 } from "./utils/animations.js";
 
-const LOADER_SESSION_KEY = "aarya-innovtech-loader-seen";
-const ROUTE_RELOAD_KEY = "aarya-innovtech-route-reload";
+const LOADER_SESSION_KEY = "aarya-technologies-loader-seen";
+const ROUTE_RELOAD_KEY = "aarya-technologies-route-reload";
 const ROUTE_IMPORT_ERROR = /ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|dynamically imported module/i;
 
 const isRouteImportError = (error) => {
@@ -221,8 +228,8 @@ function WhatsAppIcon({ size = 22 }) {
   );
 }
 
-const aaryaInnovtechLogo = "/images/aarya-technologies-logo-640.png?v=6";
-const aaryaInnovtechHeaderLogo = "/images/aarya-technologies-navbar.png?v=6";
+const aaryaTechnologiesLogo = "/images/aarya-technologies-logo-640.png?v=6";
+const aaryaTechnologiesHeaderLogo = "/images/aarya-technologies-navbar.png?v=6";
 const aaryaTechnologiesFooterLogo = "/images/aarya-technologies-logo.png?v=6";
 const heroBackgroundImage = "/media/hero/beach-toilet-hero.jpg";
 const newImage = (file) => `/new%20images/${file}`;
@@ -507,8 +514,8 @@ const preloadRouteBundle = (routeKey) => {
 
 const preloadHomeAssets = () => {
   [
-    aaryaInnovtechLogo,
-    aaryaInnovtechHeaderLogo,
+    aaryaTechnologiesLogo,
+    aaryaTechnologiesHeaderLogo,
     aaryaTechnologiesFooterLogo,
     heroBackgroundImage,
     heroSlides[0]?.image,
@@ -905,10 +912,16 @@ const getRoutePath = () => {
   return window.location.pathname || "/";
 };
 
+const normalizeRoutePath = (path) => {
+  const cleaned = String(path || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  return productCanonicalPath.get(cleaned) ?? cleaned;
+};
+
 const getRouteState = () => {
-  const routePath = getRoutePath();
+  const routePath = normalizeRoutePath(getRoutePath());
+  const matchedByPath = productByPath.get(routePath);
   const productMatch = routePath.match(/^\/products\/([^/?#]+)/);
-  const productSlug = productMatch ? decodeURIComponent(productMatch[1]) : null;
+  const productSlug = matchedByPath?.slug ?? (productMatch ? decodeURIComponent(productMatch[1]) : null);
 
   return {
     productSlug: productSlug && productPages[productSlug] ? productSlug : null,
@@ -1541,6 +1554,15 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!activeProductSlug || typeof window === "undefined") return;
+    const expectedPath = getProductPath(activeProductSlug);
+    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (productCanonicalPath.has(currentPath) && currentPath !== expectedPath) {
+      window.history.replaceState(null, "", expectedPath);
+    }
+  }, [activeProductSlug]);
+
+  useEffect(() => {
     if (pendingScrollSectionRef.current) {
       const sectionToScroll = pendingScrollSectionRef.current;
       pendingScrollSectionRef.current = null;
@@ -1858,11 +1880,12 @@ function App() {
     setActiveContactPage(false);
     setActiveNewArrivalsPage(false);
     setActivePrivacyPolicyPage(false);
-    if (activeProductSlug === slug) {
+    const targetPath = getProductPath(slug);
+    if (activeProductSlug === slug && window.location.pathname === targetPath) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    navigateToRoute(`/products/${slug}`);
+    navigateToRoute(targetPath);
   };
 
   const navigateToNewArrivals = () => {
@@ -1960,9 +1983,21 @@ function App() {
     if (activeProductPage) return { title: activeProductPage.title, description: activeProductPage.short };
     if (activeClientPage) return { title: "Clients", description: "Trusted by public-sector and institutional organizations." };
     if (activeAboutPage) return { title: "About", description: "Learn more about Aarya Technologies." };
-    if (activeAchievementPage) return { title: "Achievements", description: "Our awards and recognitions." };
+    if (activeAchievementPage) {
+      return {
+        title: "Smart Womaniya in Nashik | Awards and Projects",
+        description:
+          "Read about Smart Womaniya public toilets for women in Nashik, the stalls that provide work alongside them, and Aarya Technologies' awards and certifications.",
+      };
+    }
     if (activeCareerPage) return { title: "Careers", description: "Join our team." };
-    if (activeGalleryPage) return { title: "Gallery", description: "Photos and videos of our installations." };
+    if (activeGalleryPage) {
+      return {
+        title: "Installation Photos and Videos",
+        description:
+          "See Smart Buddy electronic toilet installations, public utility kiosks and equipment in use.",
+      };
+    }
     if (activeContactPage) return { title: "Contact", description: "Get in touch with Aarya Technologies." };
     if (activeNewArrivalsPage) return { title: "New Arrivals", description: "Check out our latest product arrivals." };
     if (activePrivacyPolicyPage) return { title: "Privacy Policy", description: "Our privacy policy." };
@@ -1979,7 +2014,7 @@ function App() {
             <div className="site-loader-panel">
               <div className="site-loader-logo-card" aria-hidden="true">
                 <span className="site-loader-pulse" />
-                <img src={aaryaInnovtechLogo} alt="" decoding="async" fetchpriority="high" />
+                <img src={aaryaTechnologiesLogo} alt="" decoding="async" fetchpriority="high" />
               </div>
               <div
                 className="site-loader-track"
@@ -2004,7 +2039,7 @@ function App() {
           <span className="scroll-progress" ref={scrollProgressRef} />
           <m.nav className="container navbar" aria-label="Main navigation" variants={navbarInnerVariants} initial={motionInitial} animate="visible">
             <m.button className="brand" onClick={() => scrollToSection("home")} aria-label="Go to home" variants={navbarSectionVariants}>
-              <img src={aaryaInnovtechHeaderLogo} alt="Aarya Technologies" decoding="async" />
+              <img src={aaryaTechnologiesHeaderLogo} alt="Aarya Technologies" decoding="async" />
             </m.button>
             <div
               className={`nav-links ${menuOpen ? "is-open" : ""}`}
@@ -2765,10 +2800,22 @@ function App() {
 
         {selectedMedia && (
           <div className="modal-backdrop media-backdrop" onMouseDown={() => setSelectedMedia(null)}>
-            <article className={`media-modal ${selectedMedia.type === "video" ? "is-video" : ""}`} role="dialog" aria-modal="true" aria-labelledby="media-title" tabIndex={-1} ref={mediaModalRef} onMouseDown={(event) => event.stopPropagation()}>
+            <article
+              className={`media-modal ${
+                selectedMedia.zoomable ? "photo-zoom-dialog" : selectedMedia.type === "video" ? "is-video" : ""
+              }`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="media-title"
+              tabIndex={-1}
+              ref={mediaModalRef}
+              onMouseDown={(event) => event.stopPropagation()}
+            >
               <button className="modal-close" onClick={() => setSelectedMedia(null)} aria-label="Close media viewer"><X /></button>
               {selectedMedia.type === "video" ? (
                 <video src={selectedMedia.src} poster={selectedMedia.poster} controls autoPlay playsInline preload="metadata" />
+              ) : selectedMedia.zoomable ? (
+                <ZoomablePhoto key={selectedMedia.src} src={selectedMedia.src} alt={selectedMedia.alt} loading="eager" viewer />
               ) : (
                 <img src={selectedMedia.src} alt={selectedMedia.alt} loading="lazy" decoding="async" />
               )}

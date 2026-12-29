@@ -438,6 +438,7 @@ const waterAtmKiosk = {
 
 const printingKiosk = {
   slug: "printing-kiosk",
+  path: "/products/sale-of-point",
   title: "Point of Sale (POS) Kiosk",
   navLabel: "POS Kiosk",
   subtitle: "Automated 24/7 self-service document printing, scanning & photocopying station",
@@ -1436,6 +1437,7 @@ export const productPages = {
   "health-kiosk": healthKiosk,
   "water-atm-kiosk": waterAtmKiosk,
   "printing-kiosk": printingKiosk,
+  "sale-of-point": printingKiosk,
   "food-kiosk": foodKiosk,
   "vending-machines": vendingMachines,
   "sanitary-vending-machine": sanitaryVendingMachine,
@@ -1472,3 +1474,16 @@ export const productPageList = [
   kitchenStorageRacks,
   heavyDutyStorageRacks,
 ];
+
+export const getProductPath = (slug) => productPages[slug]?.path ?? `/products/${slug}`;
+
+export const productByPath = new Map();
+export const productCanonicalPath = new Map();
+
+for (const product of Object.values(productPages)) {
+  const canonicalPath = getProductPath(product.slug);
+  productByPath.set(canonicalPath, product);
+  if (product.path) {
+    productCanonicalPath.set(`/products/${product.slug}`, product.path);
+  }
+}

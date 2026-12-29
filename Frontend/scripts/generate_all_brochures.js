@@ -32,14 +32,14 @@ const COLORS = {
 
 // Company Info
 const COMPANY = {
-  name: 'AARYA INNOVTECH PVT. LTD.',
+  name: 'AARYA TECHNOLOGIES PVT. LTD.',
   brand: 'SMART BUDDY',
   division: 'Eco-Hygiene, Public Utilities & Civic Automation OEM',
   certifications: 'ISO 9001:2015 | ISO 14001:2015 | ISO 45001:2018 | CE Certified',
   phone: '+91 88067 96868 / +91 99238 10197',
-  email: 'sales@aaryainnovtech.com',
-  website: 'www.aaryainnovtech.com',
-  regdOffice: '4A, Sayali Darshan A, Radha Nagar, Makhamalabad Rd, Panchavati, Nashik - 422003',
+  email: 'aryaprotech@gmail.com',
+  website: 'www.theaaryatechnologies.com',
+  regdOffice: 'Flat No.4, Sayali Darshan -A-Wing, Panchavati, Nashik - 422003',
   factory: 'S-27, Near Emerson, Ambad MIDC, Nashik, Maharashtra - 422010',
   tagline: 'Engineering Sustainable, Smart & Clean Public Utilities'
 };
@@ -52,7 +52,7 @@ const brochureData = [
     category: 'CIVIC AUTOMATION & PUBLIC TRANSIT SOLUTION',
     subtitle: 'Automated Self-Service Ticketing, Pass Dispensing & Queue Busting Terminal',
     summary:
-      'The Smart Buddy Ticket Kiosk by Aarya Innovtech is a heavy-duty, interactive self-service automated ticketing solution designed for high-footfall transit systems, heritage monuments, theme parks, parking lots, and civic venues. It provides rapid ticketing in seconds, eliminating queue congestion and reducing operational overhead.',
+      'The Smart Buddy Ticket Kiosk by Aarya Technologies is a heavy-duty, interactive self-service automated ticketing solution designed for high-footfall transit systems, heritage monuments, theme parks, parking lots, and civic venues. It provides rapid ticketing in seconds, eliminating queue congestion and reducing operational overhead.',
     imagePath: path.resolve(publicDir, 'imagesss/ticket kisok.jpeg'),
     highlights: [
       'High-speed 80mm/112mm heavy-duty thermal ticket printer with automated heavy-duty cutter.',
@@ -107,7 +107,7 @@ const brochureData = [
     category: 'TELEMEDICINE & PREVENTIVE HEALTHCARE STATION',
     subtitle: 'Automated Non-Invasive Public Health Screening, Vital Signs & Telehealth Kiosk',
     summary:
-      'The Smart Buddy Health Kiosk is a comprehensive automated telemedicine and vital-screening station engineered by Aarya Innovtech. It enables individuals to quickly check essential health indicators—including Blood Pressure, BMI, Pulse, SpO2, Temperature, and ECG—within 3 to 5 minutes, delivering instant physical and digital health reports.',
+      'The Smart Buddy Health Kiosk is a comprehensive automated telemedicine and vital-screening station engineered by Aarya Technologies. It enables individuals to quickly check essential health indicators—including Blood Pressure, BMI, Pulse, SpO2, Temperature, and ECG—within 3 to 5 minutes, delivering instant physical and digital health reports.',
     imagePath: path.resolve(publicDir, 'imagesss/health kiosk.jpeg'),
     highlights: [
       'Instant automated measurement of Blood Pressure, Blood Oxygen (SpO2), Pulse Rate, BMI, Height & Weight.',
@@ -162,7 +162,7 @@ const brochureData = [
     category: 'CLEAN WATER INFRASTRUCTURE & PUBLIC UTILITIES',
     subtitle: 'Automated 24/7 Safe Drinking Water Dispenser with Multi-Stage RO & Smart Payments',
     summary:
-      'The Smart Buddy Water ATM Kiosk by Aarya Innovtech is an automated, coin/card/UPI-operated drinking water dispensing station. It integrates advanced multi-stage Reverse Osmosis (RO) and Ultra-Violet (UV) purification with smart volumetric flow metering to supply pure, chilled, and mineral-rich drinking water at minimal cost.',
+      'The Smart Buddy Water ATM Kiosk by Aarya Technologies is an automated, coin/card/UPI-operated drinking water dispensing station. It integrates advanced multi-stage Reverse Osmosis (RO) and Ultra-Violet (UV) purification with smart volumetric flow metering to supply pure, chilled, and mineral-rich drinking water at minimal cost.',
     imagePath: path.resolve(publicDir, 'imagesss/Water Atm kiosk.png'),
     highlights: [
       'Multi-stage industrial purification: Sand filter, Carbon filter, Micron filtration, RO Membrane & UV Chamber.',
@@ -217,7 +217,7 @@ const brochureData = [
     category: 'CIVIC DIGITAL SERVICES & SMART CAMPUS UTILITIES',
     subtitle: 'Automated 24/7 Self-Service Document Printing, Scanning & Photocopying Station',
     summary:
-      'The Smart Buddy Printing Kiosk by Aarya Innovtech provides a seamless, automated self-service document solution for students, citizens, and professionals. Users can upload documents via WhatsApp, Cloud storage, USB drives, or email and complete secure, high-speed printing, scanning, or copying with instant digital UPI payments.',
+      'The Smart Buddy Printing Kiosk by Aarya Technologies provides a seamless, automated self-service document solution for students, citizens, and professionals. Users can upload documents via WhatsApp, Cloud storage, USB drives, or email and complete secure, high-speed printing, scanning, or copying with instant digital UPI payments.',
     imagePath: path.resolve(publicDir, 'imagesss/printing kiosk (1).png'),
     highlights: [
       'High-speed heavy-duty commercial Laser printing: A4 & Legal sizes in crisp Black & White and Full Color.',
@@ -272,7 +272,7 @@ const brochureData = [
     category: 'QSR AUTOMATION & RESTAURANT SELF-ORDERING TERMINAL',
     subtitle: 'Interactive Self-Ordering, Menu Browsing & Contactless Payment Kiosk',
     summary:
-      'The Smart Buddy Food Kiosk by Aarya Innovtech is an interactive self-ordering and POS payment station designed for Quick Service Restaurants (QSR), food courts, cafeterias, and theme parks. It streamlines order taking, reduces customer wait times, eliminates ordering errors, and boosts average order ticket size through intelligent digital upselling.',
+      'The Smart Buddy Food Kiosk by Aarya Technologies is an interactive self-ordering and POS payment station designed for Quick Service Restaurants (QSR), food courts, cafeterias, and theme parks. It streamlines order taking, reduces customer wait times, eliminates ordering errors, and boosts average order ticket size through intelligent digital upselling.',
     imagePath: path.resolve(publicDir, 'imagesss/food kiosk.jpeg'),
     highlights: [
       'Vibrant 21.5", 27", or 32" Full HD portrait capacitive touchscreen displaying high-resolution visual menus.',
@@ -327,7 +327,7 @@ const brochureData = [
     category: 'INTERACTIVE IT TERMINALS & CIVIC E-GOVERNANCE OEM',
     subtitle: 'Industrial Interactive Information Terminal, Public Service & OEM Computing Kiosk',
     summary:
-      'The Smart Buddy Computer Kiosk by Aarya Innovtech is a ruggedized interactive computing station built for 24/7 public service access, civic e-governance, digital information lookup, visitor management, and customized OEM industrial applications. Engineered with heavy-gauge steel and industrial-grade electronics, it withstands demanding public use.',
+      'The Smart Buddy Computer Kiosk by Aarya Technologies is a ruggedized interactive computing station built for 24/7 public service access, civic e-governance, digital information lookup, visitor management, and customized OEM industrial applications. Engineered with heavy-gauge steel and industrial-grade electronics, it withstands demanding public use.',
     imagePath: path.resolve(publicDir, 'imagesss/printing kiosk 3.jpeg'),
     highlights: [
       'Industrial-grade All-in-One computing engine rated for 24/7/365 uninterrupted continuous operation.',
@@ -382,7 +382,7 @@ const brochureData = [
     category: 'WOMEN’S HYGIENE & PUBLIC RESTROOM SUPPORT',
     subtitle: 'Automated Wall-Mounted Sanitary Napkin Dispenser for Public, School & Corporate Restrooms',
     summary:
-      'The Smart Buddy Sanitary Vending Machine by Aarya Innovtech is an automated wall-mountable dispensing unit designed to provide women with immediate, dignified, and 24/7 access to sanitary napkins. Ideal for public restrooms, schools, colleges, hostels, corporate offices, and transit stations, it integrates smoothly into Smart Buddy Electronic ECO Toilets and modern washrooms.',
+      'The Smart Buddy Sanitary Vending Machine by Aarya Technologies is an automated wall-mountable dispensing unit designed to provide women with immediate, dignified, and 24/7 access to sanitary napkins. Ideal for public restrooms, schools, colleges, hostels, corporate offices, and transit stations, it integrates smoothly into Smart Buddy Electronic ECO Toilets and modern washrooms.',
     imagePath: path.resolve(publicDir, 'imagesss/sanitary vending machine.jpeg'),
     highlights: [
       'Multiple payment & access options: Multi-coin validator (Rs. 5, 10), token, push-button, or UPI QR / RFID smart card.',
@@ -437,7 +437,7 @@ const brochureData = [
     category: 'AUTOMATED RETAIL & CLIMATE-CONTROLLED VENDING',
     subtitle: 'Automated 24/7 Refrigerated Snacks, Beverages & Packaged Foods Dispenser',
     summary:
-      'The Smart Buddy Food & Beverage Vending Machine by Aarya Innovtech is a high-capacity, climate-controlled automated vending station. It delivers cold canned drinks, bottled water, snacks, sandwiches, and packaged foods around the clock with seamless cashless payments, smart drop sensors, and real-time cloud telemetry.',
+      'The Smart Buddy Food & Beverage Vending Machine by Aarya Technologies is a high-capacity, climate-controlled automated vending station. It delivers cold canned drinks, bottled water, snacks, sandwiches, and packaged foods around the clock with seamless cashless payments, smart drop sensors, and real-time cloud telemetry.',
     imagePath: path.resolve(publicDir, 'imagesss/food vending machines.png'),
     highlights: [
       'Dual-zone precision refrigerated cabinet maintaining snacks at 12-18°C and cold beverages at 3-6°C.',
@@ -545,7 +545,7 @@ function drawPageFooter(doc, product, pageNum, totalPages) {
   doc.fillColor(COLORS.textMuted)
      .font('Helvetica-Bold')
      .fontSize(6.8)
-     .text(`AARYA INNOVTECH PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
+     .text(`AARYA TECHNOLOGIES PVT. LTD. (SMART BUDDY) | Regd. Office: ${COMPANY.regdOffice}`, margin, footerY + 5, { width: contentWidth - 60 });
 
   doc.font('Helvetica')
      .fontSize(6.2)
@@ -753,7 +753,7 @@ function generateBrochure(product) {
     doc.font('Helvetica-Bold')
        .fontSize(8)
        .fillColor('#166534')
-       .text('Why Choose Aarya Innovtech (Smart Buddy)?', margin + 12, trustY + 6);
+       .text('Why Choose Aarya Technologies (Smart Buddy)?', margin + 12, trustY + 6);
 
     doc.font('Helvetica')
        .fontSize(6.8)

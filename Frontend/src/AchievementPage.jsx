@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
   BadgeCheck,
@@ -9,15 +8,24 @@ import {
   GraduationCap,
   Sparkles,
   Trophy,
-  Users,
 } from "lucide-react";
 import { deduplicateImages } from "./utils/galleryUtils.js";
+import { PhotoLink, ZoomablePhoto } from "./components/ZoomablePhoto.jsx";
 
 const imagePath = (section, file) => `/media/achievements/${section}/${file}`;
 const optimizedImagePath = (section, file) =>
   `/media/optimized/achievements/${section}/${file.replace(/\.(jpe?g|png)$/i, ".jpg")}`;
 
-const rawAchievementSections = [  {
+const sectionPriority = new Map([
+  ["zed-gold-certification", 0],
+  ["divya-marathi-feature", 1],
+  ["sakal-feature", 2],
+]);
+
+const portraitFeatureIds = new Set(["sakal-feature", "divya-marathi-feature", "zed-gold-certification"]);
+
+const rawAchievementSections = [
+  {
     id: "naari-shakti",
     eyebrow: "Women Empowerment",
     title: "Naari Shakti Award",
@@ -31,8 +39,8 @@ const rawAchievementSections = [  {
     highlights: ["Naari Shakti Award", "Women Leadership", "Special Recognition"],
     images: [
       ["award.jpeg", "Naari Shakti Award presentation"],
-      ["certificate.jpeg", "Naari Shakti Certificate"],
-      ["trophy.jpeg", "Naari Shakti Trophy"],
+      ["certificate.jpeg", "Naari Shakti Award selection letter"],
+      ["trophy.jpeg", "Trophies at the Naari Shakti Award ceremony"],
     ].map(([file, alt], i) => ({ id: `ns-${i}`, src: imagePath("Naari shakti", file), alt })),
   },
   {
@@ -67,9 +75,58 @@ const rawAchievementSections = [  {
     highlights: ["Global Impact Forum", "Certificate presentation", "Udyog Bharati recognition"],
     images: [
       ["global-impact-certificate-presentation.jpg", "Certificate presentation on stage at the Global Impact Forum"],
-
       ["udyog-bharati-recognition-group.jpg", "Udyog Bharati recognition group photograph"],
     ].map(([file, alt], i) => ({ id: `gif-${i}`, src: imagePath("global-impact-forum", file), alt })),
+  },
+  {
+    id: "sakal-feature",
+    eyebrow: "Newspaper feature",
+    title: "Aarya Technologies' startup journey featured in Sakal",
+    location: "Nashik",
+    date: "2026",
+    icon: BookOpen,
+    hero: imagePath("Fast Startup", "WhatsApp Image 2026-12-24 at 11.19.28 AM.jpeg"),
+    heroAlt: "Sakal newspaper clipping featuring Aarya Technologies and its startup journey",
+    summary:
+      "Sakal covers Aarya Technologies' growth and its work creating sanitation and livelihood opportunities through public initiatives.",
+    highlights: ["Sakal newspaper coverage", "Startup growth", "Public sanitation initiatives"],
+    images: [],
+  },
+  {
+    id: "divya-marathi-feature",
+    eyebrow: "Newspaper feature",
+    title: "Smart Womaniya public toilets for women in Nashik",
+    location: "Nashik",
+    date: "30 November 2026",
+    icon: BookOpen,
+    hero: imagePath("BTG", "WhatsApp Image 2026-12-24 at 11.26.01 AM.jpeg"),
+    heroAlt: "Divya Marathi report showing a Smart Womaniya facility and its adjoining stall in Nashik",
+    summary:
+      "Divya Marathi reports on Smart Womaniya, an initiative that combines an electronic eco toilet and a powder room with a stall where women can earn an income selling refreshments and everyday goods.",
+    highlights: [
+      "Featured in Divya Marathi",
+      "Balasaheb Thackeray Garden, Gangapur Road",
+      "Anant Kanhere Maidan, Nashik",
+    ],
+    images: [],
+  },
+  {
+    id: "zed-gold-certification",
+    eyebrow: "MSME certification",
+    title: "MSME ZED Gold Certification",
+    location: "Aarya Technologies Private Limited, Nashik",
+    date: "Issued 19 November 2026",
+    icon: BadgeCheck,
+    hero: imagePath("Zed Gold", "WhatsApp Image 2026-12-24 at 11.36.36 AM.jpeg"),
+    heroAlt: "MSME Sustainable ZED Gold certificate awarded to Aarya Technologies Private Limited",
+    summary:
+      "Aarya Technologies Private Limited received ZED Gold certification under the MSME Sustainable (ZED) Certification Scheme.",
+    highlights: [
+      "ZED Gold certification",
+      "MSME Sustainable Certification Scheme",
+      "Certificate valid for three years",
+    ],
+    images: [],
   },
   {
     id: "school-awards",
@@ -85,10 +142,10 @@ const rawAchievementSections = [  {
     highlights: ["Student awards", "Chief guest address", "School community"],
     images: [
       [optimizedImagePath("school-awards", "ganesh-prayer.jpeg"), "Ganesh prayer before the school ceremony"],
-      [optimizedImagePath("school-awards", "lamp-lighting.jpeg"), "Lamp lighting ceremony"],
-      [optimizedImagePath("school-awards", "chief-guest-award.jpeg"), "Chief guest receiving an award on stage"],
+      [optimizedImagePath("school-awards", "lamp-lighting.jpeg"), "Bouquet presentation on the school stage"],
+      [optimizedImagePath("school-awards", "chief-guest-award.jpeg"), "Welcoming the guest at the school entrance"],
       [optimizedImagePath("school-awards", "stage-speech-wide.jpeg"), "Speaker addressing the audience from the stage"],
-      [optimizedImagePath("school-awards", "school-group-stage.jpeg"), "Group photo on the school stage"],
+      [optimizedImagePath("school-awards", "school-group-stage.jpeg"), "Group photograph at the school's Ganesh display"],
       [optimizedImagePath("school-awards", "student-award-plaque.jpeg"), "Student receiving a plaque"],
     ].map(([src, alt], i) => ({ id: `sch-${i}`, src, alt })),
   },
@@ -108,33 +165,14 @@ const rawAchievementSections = [  {
       ["recognition-collage.jpeg", "Aarya Technologies recognition collage"],
     ].map(([file, alt], i) => ({ id: `nn-${i}`, src: imagePath("nashik-next", file), alt })),
   },
-  {
-    id: "moonje-institute",
-    eyebrow: "Mentorship and institute connect",
-    title: "Dr. Moonje Institute interaction and recognition",
-    location: "Dr. Moonje Institute of Management and Computer Studies",
-    date: "Student interaction",
-    icon: BookOpen,
-    hero: imagePath("moonje-institute", "auditorium-group.jpeg"),
-    heroAlt: "Large student group photograph at Dr. Moonje Institute",
-    summary:
-      "A student interaction on entrepreneurship, leadership, and industry experience.",
-    highlights: ["Student mentoring", "Faculty interaction", "Award exchange"],
-    images: [
-      ["student-leaders-group.jpeg", "Student leaders with guest speaker"],
-      ["meeting-certificates-wall.jpeg", "Meeting room with certificates wall"],
-      ["conference-room-discussion.jpeg", "Discussion in the conference room"],
-      ["mentor-sofa-talk.jpeg", "Mentor speaking from the sofa"],
-      ["student-question.jpeg", "Student asking a question"],
-      ["plaque-presentation.jpeg", "Plaque presentation at the institute"],
-    ].map(([file, alt], i) => ({ id: `mi-${i}`, src: imagePath("moonje-institute", file), alt })),
-  },
 ];
 
-const achievementSections = rawAchievementSections.map((section) => ({
-  ...section,
-  images: deduplicateImages(section.images),
-}));
+const achievementSections = rawAchievementSections
+  .map((section) => ({
+    ...section,
+    images: deduplicateImages(section.images),
+  }))
+  .sort((a, b) => (sectionPriority.get(a.id) ?? 999) - (sectionPriority.get(b.id) ?? 999));
 
 const achievementStats = [
   { value: "2026", label: "Forum recognition", icon: Award },
@@ -148,19 +186,35 @@ const featuredMoments = achievementSections.slice(0, 4).map((section) => ({
   target: section.id,
 }));
 
+function AchievementPhoto({ src, alt, caption = alt, category, onOpenMedia, className = "", loading = "lazy" }) {
+  return (
+    <figure className={`achievement-photo ${className}`} data-reveal>
+      <PhotoLink
+        href={src}
+        aria-label={`View photo: ${caption}`}
+        onNavigate={
+          onOpenMedia &&
+          (() =>
+            onOpenMedia({
+              title: caption,
+              category,
+              src,
+              alt,
+              type: "image",
+              zoomable: true,
+            }))
+        }
+      >
+        <ZoomablePhoto src={src} alt={alt} loading={loading} />
+      </PhotoLink>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 function AchievementPage({ onNavigateHome, onOpenMedia }) {
   const scrollToEvent = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const openMedia = (image, sectionEyebrow) => {
-    onOpenMedia?.({
-      title: image.alt,
-      category: sectionEyebrow,
-      src: image.src,
-      alt: image.alt,
-      type: "image",
-    });
   };
 
   return (
@@ -177,10 +231,10 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
             <span className="eyebrow light">
               <Award size={15} /> Achievements
             </span>
-            <h1>Recognitions, public programs, and community impact moments.</h1>
+            <h1>Awards and community projects</h1>
             <p>
-              Aarya Technologies' achievement story is organized here by context:
-              forum recognition, student programs, industry awards, institute mentoring, and professional dialogue.
+              Read about Smart Womaniya and women&apos;s access to public sanitation in Nashik. Explore Aarya
+              Technologies&apos; awards, certifications and work with students.
             </p>
             <div className="achievements-page-actions">
               <button className="button primary" type="button" onClick={() => scrollToEvent(achievementSections[0].id)}>
@@ -208,7 +262,7 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
             </div>
             <div className="achievements-page-panel-note">
               <Building2 size={18} />
-              <p>The strongest non-repeated images are grouped by event context for a cleaner Achievement page.</p>
+              <p>Open a photograph to read the original newspaper report or zoom in on a certificate.</p>
             </div>
           </aside>
         </div>
@@ -221,28 +275,35 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
               <span className="eyebrow">
                 <BadgeCheck size={15} /> Featured moments
               </span>
-              <h2>Achievement stories grouped by event context.</h2>
+              <h2>Certificates, press coverage and awards</h2>
             </div>
-            <p>
-              Each section below uses the images from the matching program, so visitors can
-              quickly understand what kind of recognition or interaction took place.
-            </p>
+            <p>Select a title to see the story behind each photograph or newspaper clipping.</p>
           </div>
 
           <div className="achievement-feature-grid">
             {featuredMoments.map((moment, index) => (
-              <button
-                type="button"
-                className={index === 0 ? "is-featured" : ""}
-                onClick={() => scrollToEvent(moment.target)}
-                data-reveal
-                style={{ "--achievement-feature-image": `url(${moment.image})`, "--reveal-delay": `${index * 65}ms` }}
-                key={moment.target}
-              >
-                <img src={moment.image} alt={moment.title} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+              <article data-reveal style={{ "--reveal-delay": `${index * 65}ms` }} key={moment.target}>
+                <PhotoLink
+                  href={moment.image}
+                  aria-label={`View photo: ${moment.title}`}
+                  onNavigate={() =>
+                    onOpenMedia?.({
+                      title: moment.title,
+                      category: moment.label,
+                      src: moment.image,
+                      alt: moment.title,
+                      type: "image",
+                      zoomable: true,
+                    })
+                  }
+                >
+                  <ZoomablePhoto src={moment.image} alt={moment.title} loading={index === 0 ? "eager" : "lazy"} />
+                </PhotoLink>
+                <button type="button" onClick={() => scrollToEvent(moment.target)}>
+                  {moment.title}
+                </button>
                 <span>{moment.label}</span>
-                <strong>{moment.title}</strong>
-              </button>
+              </article>
             ))}
           </div>
         </div>
@@ -250,12 +311,13 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
 
       {achievementSections.map((section, sectionIndex) => {
         const Icon = section.icon;
+        const isPortraitFeature = portraitFeatureIds.has(section.id);
 
         return (
           <section
             className={`achievement-event section ${sectionIndex % 2 ? "is-soft" : ""}`}
             id={section.id}
-            style={{ "--achievement-section-image": `url(${section.hero})` }}
+            style={{ "--achievement-section-image": `url("${section.hero}")` }}
             key={section.id}
           >
             <div className="container">
@@ -273,14 +335,22 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
                 </aside>
               </div>
 
-              <div className="achievement-event-layout">
-                <article className="achievement-event-hero" data-reveal>
-                  <img src={section.hero} alt={section.heroAlt} loading={sectionIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                  <div>
-                    <span>{String(sectionIndex + 1).padStart(2, "0")}</span>
-                    <strong>{section.eyebrow}</strong>
-                  </div>
-                </article>
+              <div
+                className={`achievement-event-layout ${
+                  isPortraitFeature ? "is-portrait-feature is-expanded-portrait-feature" : ""
+                }`}
+              >
+                <AchievementPhoto
+                  className={`achievement-event-photo ${section.id === "life-cycle-costing" ? "is-crop-fill" : ""} ${
+                    isPortraitFeature ? "is-portrait is-expanded-portrait" : ""
+                  }`}
+                  src={section.hero}
+                  alt={section.heroAlt}
+                  caption={section.title}
+                  category={section.eyebrow}
+                  onOpenMedia={onOpenMedia}
+                  loading={sectionIndex === 0 ? "eager" : "lazy"}
+                />
 
                 <div className="achievement-event-facts" data-reveal>
                   {section.highlights.map((highlight) => (
@@ -293,23 +363,16 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
               </div>
 
               {section.images.length > 0 ? (
-                <div className="achievement-gallery" data-reveal>
+                <div className="achievement-gallery">
                   {section.images.map((image, imageIndex) => (
-                    <figure
-                      className={imageIndex === 0 ? "is-wide" : ""}
-                      data-reveal
-                      style={{ "--achievement-image": `url(${image.src})`, "--reveal-delay": `${Math.min(imageIndex, 10) * 38}ms`, cursor: "pointer" }}
+                    <AchievementPhoto
                       key={image.id || image.src}
-                      onClick={() => openMedia(image, section.eyebrow)}
-                    >
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        loading={sectionIndex === 0 && imageIndex === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                      />
-                      <figcaption>{image.alt}</figcaption>
-                    </figure>
+                      src={image.src}
+                      alt={image.alt}
+                      category={section.eyebrow}
+                      onOpenMedia={onOpenMedia}
+                      loading={sectionIndex === 0 && imageIndex === 0 ? "eager" : "lazy"}
+                    />
                   ))}
                 </div>
               ) : null}
@@ -317,8 +380,6 @@ function AchievementPage({ onNavigateHome, onOpenMedia }) {
           </section>
         );
       })}
-
-
     </div>
   );
 }
